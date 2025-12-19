@@ -1,12 +1,12 @@
 # Fine-tuning OmniGen
 
-Fine-tuning Omnigen can better help you handle specific image generation tasks. For example, by fine-tuning on a person's images, you can generate multiple pictures of that person while maintaining task consistency.
+Fine-tuning OmniGen can better help you handle specific image generation tasks. For example, by fine-tuning on a person's images, you can generate multiple pictures of that person while maintaining task consistency.
 
-A lot of previous work focused on designing new networks to facilitate specific tasks. For instance, ControlNet was proposed to handle image conditions, and IP-Adapter was constructed to maintain ID features. If you want to perform new tasks, you need to build new architectures and repeatedly debug them. Adding and adjusting extra network parameters is usually time-consuming and labor-intensive, which is not user-friendly and cost-efficient enough. However, with Omnigen, all of this becomes very simple.
+A lot of previous work focused on designing new networks to facilitate specific tasks. For instance, ControlNet was proposed to handle image conditions, and IP-Adapter was constructed to maintain ID features. If you want to perform new tasks, you need to build new architectures and repeatedly debug them. Adding and adjusting extra network parameters is usually time-consuming and labor-intensive, which is not user-friendly and cost-efficient enough. However, with OmniGen, all of this becomes very simple.
 
-By comparison, Omnigen can accept multi-modal conditional inputs and has been pre-trained on various tasks. You can fine-tune it on any task without designing specialized networks like ControlNet or IP-Adapter for a specific task.
+By comparison, OmniGen can accept multi-modal conditional inputs and has been pre-trained on various tasks. You can fine-tune it on any task without designing specialized networks like ControlNet or IP-Adapter for a specific task.
 
-**All you need to do is prepare the data and start training. You can break the limitations of previous models, allowing Omnigen to accomplish a variety of interesting tasks, even those that have never been done before.**
+**All you need to do is prepare the data and start training. You can break the limitations of previous models, allowing OmniGen to accomplish a variety of interesting tasks, even those that have never been done before.**
 
 
 ## Installation
@@ -48,6 +48,7 @@ accelerate launch \
     --epochs 200 \
     --log_every 1 \
     --results_dir ./results/toy_finetune
+    --gpu_ids="0,1"
 ```
 
 Some important arguments:
@@ -64,6 +65,7 @@ Some important arguments:
 - `epochs`: number of epochs
 - `log_every`: number of steps to log
 - `results_dir`: path to the results folder
+- `gpu_ids`: training the model with specified GPU
 
 The data format of json_file is as follows:
 ```
